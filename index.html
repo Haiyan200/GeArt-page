@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GeArt | Global Explanation-Based Articulated Object Reconstruction</title>
+  <link rel="stylesheet" href="media/project.css">
+  <script defer src="media/viewer/scene.min.js"></script>
+  <script defer src="media/gaussians/models.js"></script>
+  <script defer src="media/viewer/splats.js"></script>
+  <script defer src="media/story/chapters.js"></script>
+</head>
+<body class="geart">
+  <nav aria-label="Project sections"><div class="wrap">
+    <div class="links"><a href="#demo">Video</a><a href="#abstract">Abstract</a><a href="#motivation">Motivation</a><a href="#method">Method</a><a href="#objects">Gallery</a><a href="#results">Results</a><a href="#citation">Citation</a></div>
+  </div></nav>
+  <header class="hero wrap" id="top">
+    <h1>GeArt: Global Explanation-Based Articulated Object Reconstruction</h1>
+    <div class="authors"><span>Haiyan Sun<sup>1*</sup></span><span>Dan Wang<sup>2*</sup></span><span>Xinrui Cui<sup>1</sup></span></div>
+    <p class="affiliation"><sup>1</sup> University of North Texas &nbsp; <sup>2</sup> University of Arizona<br><span>* Equal contribution.</span></p>
+    <div class="project-resources">
+      <span class="resource-pill"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!-- Font Awesome Free 5.15.4 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) --><path d="M181.9 256.1c-5-16-4.9-46.9-2-46.9 8.4 0 7.6 36.9 2 46.9zm-1.7 47.2c-7.7 20.2-17.3 43.3-28.4 62.7 18.3-7 39-17.2 62.9-21.9-12.7-9.6-24.9-23.4-34.5-40.8zM86.1 428.1c0 .8 13.2-5.4 34.9-40.2-6.7 6.3-29.1 24.5-34.9 40.2zM248 160h136v328c0 13.3-10.7 24-24 24H24c-13.3 0-24-10.7-24-24V24C0 10.7 10.7 0 24 0h200v136c0 13.2 10.8 24 24 24zm-8 171.8c-20-12.2-33.3-29-42.7-53.8 4.5-18.5 11.6-46.6 6.2-64.2-4.7-29.4-42.4-26.5-47.8-6.8-5 18.3-.4 44.1 8.1 77-11.6 27.6-28.7 64.6-40.8 85.8-.1 0-.1.1-.2.1-27.1 13.9-73.6 44.5-54.5 68 5.6 6.9 16 10 21.5 10 17.9 0 35.7-18 61.1-61.8 25.8-8.5 54.1-19.1 79-23.2 21.7 11.8 47.1 19.5 64 19.5 29.2 0 31.2-32 19.7-43.4-13.9-13.6-54.3-9.7-73.6-7.2zM377 105L279 7c-4.5-4.5-10.6-7-17-7h-6v128h128v-6.1c0-6.3-2.5-12.4-7-16.9zm-74.1 255.3c4.1-2.7-2.5-11.9-42.8-9 37.1 15.8 42.8 9 42.8 9z"/></svg> arXiv</span>
+      <span class="resource-pill"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!-- Font Awesome Free 5.15.4 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) --><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg> Code</span>
+    </div>
+  </header>
+  <main>
+    <section id="demo" aria-label="Project video">
+      <video controls playsinline preload="metadata" poster="media/project-poster.jpg" aria-label="GeArt project video" src="media/GeArt_revised_v2.mp4"></video>
+    </section>
+    <section class="band wrap" id="abstract"><div class="reading">
+      <h2>Abstract</h2><p>Interactive digital twins of articulated objects are essential for robots to understand and manipulate everyday environments, yet reconstructing them requires recovering geometry, part segmentation, and joint parameters. Existing methods rely on non-convex optimization with unreliable motion initialization, where errors in geometry, segmentation, and motion can compensate for each other, leading to local minima, especially for complex multi-part objects. We present GeArt, a global explanation-based framework that infers the articulation structure through competition among motion hypotheses, providing a reliable initialization that explains both observed states for subsequent rendering-based refinement. To obtain reliable motion evidence, surface-aware dynamic detection leverages observed surfaces and cross-state free-space evidence to identify moving Gaussians. GeArt then generates revolute and prismatic joint hypotheses from local fragments of the detected dynamic Gaussians and selects a consistent motion set by minimizing a global energy over geometric agreement, appearance agreement, and kinematic plausibility. Using the inferred articulation, a mid-state canonical model is constructed and further refined through rendering-based optimization under multi-view RGB-D supervision. Experiments on synthetic and real-world datasets show that GeArt markedly outperforms existing methods in joint estimation and part-level geometry on complex multi-part and challenging real-world objects.</p>
+    </div></section>
+    <section class="band wrap research-section" id="motivation" aria-labelledby="ge-motivation-title">
+      <header class="section-intro">
+        <h2 id="ge-motivation-title">Motivation</h2>
+      </header>
+      <div class="motivation-cards">
+        <article class="motivation-card" aria-labelledby="surface-evidence-title">
+          <h3 id="surface-evidence-title">Which Gaussians actually moved?</h3>
+          <figure id="surface-evidence">
+            <div class="evidence-labels"><span>Nearest neighbor</span><span>GeArt</span></div>
+            <div class="evidence-stage"><video aria-label="Nearest neighbor and GeArt. The nearest-neighbor result retains dark interior and floating Gaussians. Green marks the moving surfaces." controls loop muted playsinline poster="media/story/deck-surface-detection.webp" preload="none" src="media/story/deck-surface-detection.mp4"></video></div>
+            <figcaption><span>Dynamic detection</span><small>The nearest-neighbor result retains dark interior and floating Gaussians. Green marks the moving surfaces.</small></figcaption>
+          </figure>
+          <p class="challenge-pair"><span><b>Challenge</b> A detector based only on cross-state nearest-neighbor distance can label static, interior or floating Gaussians as moving.</span><span><b>GeArt</b> Test Gaussians on observed surfaces using cross-state separation and depth. Free space in the other pose supports motion. Occluded views cast no vote.</span></p>
+        </article>
+        <article class="motivation-card" aria-labelledby="drawers-evidence-title">
+          <h3 id="drawers-evidence-title">Which motion belongs to each part?</h3>
+          <figure id="drawers-evidence">
+            <div class="evidence-labels"><span>GEAR</span><span>GeArt</span></div>
+            <div class="evidence-stage"><video aria-label="GEAR and GeArt. GEAR moves three drawers as one part. GeArt assigns a separate slide to each drawer." controls loop muted playsinline poster="media/story/deck-drawer-joints.webp" preload="none" src="media/story/deck-drawer-joints.mp4"></video></div>
+            <figcaption><span>Table 25493</span><small>GEAR moves three drawers as one part. GeArt assigns a separate slide to each drawer.</small></figcaption>
+          </figure>
+          <p class="challenge-pair"><span><b>Challenge</b> Drawers with similar shape or motion can be merged during initialization. A fragment of one drawer may match another.</span><span><b>GeArt</b> Generate hinge and slide candidates from local fragments. Select the joint set that explains both poses through geometric agreement, appearance and collision checks. This gives initial part labels, joint types and parameters.</span></p>
+        </article>
+        <article class="motivation-card" aria-labelledby="canonical-evidence-title">
+          <h3 id="canonical-evidence-title">How should refinement start?</h3>
+          <figure id="canonical-evidence">
+            <div class="evidence-labels"><span>ReArtGS++</span><span>GeArt</span></div>
+            <div class="evidence-stage"><video aria-label="ReArtGS++ and GeArt. Compare the part colors on the tabletop and legs before refinement, then follow the drawer labels after refinement." controls loop muted playsinline poster="media/story/deck-canonical-refinement.webp" preload="none" src="media/story/deck-canonical-refinement.mp4"></video></div>
+            <figcaption><span>Canonical initialization</span><small>Compare the part colors on the tabletop and legs before refinement, then follow the drawer labels after refinement.</small></figcaption>
+          </figure>
+          <p class="challenge-pair"><span><b>Challenge</b> If the canonical Gaussian model merges drawers or misplaces a joint, shape, part labels and motion can compensate during fitting and trap refinement in a local minimum.</span><span><b>GeArt</b> Move each part halfway along its inferred joint trajectory to initialize the canonical model. Fix the joint types, then refine Gaussian geometry, part labels and joint parameters using both sets of RGB-D views.</span></p>
+        </article>
+      </div>
+    </section>
+    <section class="band wrap research-section" id="method" aria-labelledby="method-title">
+      <header class="section-intro">
+        <h2 id="method-title">Method</h2>
+      </header>
+      <figure class="framework-figure">
+        <div class="framework-map">
+          <img src="media/framework.png" width="3081" height="1627" alt="GeArt framework. Two RGB-D states feed surface-aware detection at upper right, global joint inference at lower right, then rendering-based refinement at lower left." loading="lazy">
+          <div class="framework-targets" hidden>
+            <button type="button" class="framework-target detect" aria-controls="module-detect" aria-label="Surface-aware dynamic detection"></button>
+            <button type="button" class="framework-target infer" aria-controls="module-infer" aria-label="Global articulation inference"></button>
+            <button type="button" class="framework-target refine" aria-controls="module-refine" aria-label="Rendering-based refinement"></button>
+          </div>
+        </div>
+        <figcaption><span>Hover or tap a module to highlight its example.</span><a href="media/framework.png">Full-size figure <span aria-hidden="true">↗</span></a></figcaption>
+      </figure>
+      <div class="module-cards">
+        <article class="module-card" id="card-detect">
+          <h3><button type="button" aria-controls="module-detect">Surface-aware dynamic detection</button></h3>
+          <div class="module-content" id="module-detect">
+            <p>GeArt checks surface Gaussians against depth in the other pose. Observed free space signals motion, a matching surface supports a static label, and occluded views cast no vote.</p>
+            <video controls playsinline muted preload="none" src="media/story/module-detect.mp4" poster="media/story/module-detect.webp" aria-label="Surface-aware dynamic detection. Moving drawer surfaces appear in green against the blue static frame."></video>
+          </div>
+        </article>
+        <article class="module-card" id="card-infer">
+          <h3><button type="button" aria-controls="module-infer">Global articulation inference</button></h3>
+          <div class="module-content" id="module-infer">
+            <p>Local fragments propose hinges and slides. GeArt selects the joint set that explains both poses using geometry, appearance and possible collisions.</p>
+            <video controls playsinline muted preload="none" src="media/story/module-infer.mp4" poster="media/story/module-infer.webp" aria-label="Global articulation inference. Colored fragments resolve into three drawers with distinct slide axes."></video>
+          </div>
+        </article>
+        <article class="module-card" id="card-refine">
+          <h3><button type="button" aria-controls="module-refine">Rendering-based refinement</button></h3>
+          <div class="module-content" id="module-refine">
+            <p>GeArt moves each part halfway along its selected joint to build a canonical model. It fixes the joint types and refines geometry, part labels and joint parameters against both RGB-D states.</p>
+            <video controls playsinline muted preload="none" src="media/story/module-refine.mp4" poster="media/story/module-refine.webp" aria-label="Rendering-based refinement. The refined drawer table rendered from several viewpoints."></video>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section class="band wrap" id="objects">
+      <h2>Gallery</h2>
+
+      <div class="categories" role="group" aria-label="Object categories">
+          <button type="button" data-object="oven_101908" data-preview="media/gaussians/previews/oven_101908.webp" data-label="Oven 101908 · ArtGS-Multi" aria-pressed="true" aria-controls="reconstruction">Oven</button>
+          <button type="button" data-object="foldchair_102255" data-preview="media/gaussians/previews/foldchair_102255.webp" data-label="Folding chair 102255 · PARIS" aria-pressed="false" aria-controls="reconstruction">Folding chair</button>
+          <button type="button" data-object="laptop_10211" data-preview="media/gaussians/previews/laptop_10211.webp" data-label="Laptop 10211 · PARIS" aria-pressed="false" aria-controls="reconstruction">Laptop</button>
+          <button type="button" data-object="fridge_10905" data-preview="media/gaussians/previews/fridge_10905.webp" data-label="Refrigerator 10905 · PARIS" aria-pressed="false" aria-controls="reconstruction">Refrigerator</button>
+          <button type="button" data-object="scissor_11100" data-preview="media/gaussians/previews/scissor_11100.webp" data-label="Scissors 11100 · PARIS" aria-pressed="false" aria-controls="reconstruction">Scissors</button>
+          <button type="button" data-object="stapler_103111" data-preview="media/gaussians/previews/stapler_103111.webp" data-label="Stapler 103111 · PARIS" aria-pressed="false" aria-controls="reconstruction">Stapler</button>
+          <button type="button" data-object="storage_47648" data-preview="media/gaussians/previews/storage_47648.webp" data-label="Storage cabinet 47648 · ArtGS-Multi" aria-pressed="false" aria-controls="reconstruction">Storage cabinet</button>
+          <button type="button" data-object="table_25493" data-preview="media/gaussians/previews/table_25493.webp" data-label="Table 25493 · ArtGS-Multi" aria-pressed="false" aria-controls="reconstruction">Table</button>
+          <button type="button" data-object="USB_100109" data-preview="media/gaussians/previews/USB_100109.webp" data-label="USB drive 100109 · PARIS" aria-pressed="false" aria-controls="reconstruction">USB drive</button>
+          <button type="button" data-object="blade_103706" data-preview="media/gaussians/previews/blade_103706.webp" data-label="Utility knife 103706 · PARIS" aria-pressed="false" aria-controls="reconstruction">Utility knife</button>
+          <button type="button" data-object="washer_103776" data-preview="media/gaussians/previews/washer_103776.webp" data-label="Washing machine 103776 · PARIS" aria-pressed="false" aria-controls="reconstruction">Washing machine</button>
+      </div>
+      <div class="viewer" id="reconstruction">
+        <p class="selection">Oven 101908 · ArtGS-Multi</p>
+        <div class="joint-view">
+          <details class="joint-panel" hidden>
+            <summary>Joint poses</summary>
+            <div class="joint-rows"></div>
+          </details>
+          <div class="stage"><img class="object-preview" src="media/gaussians/previews/oven_101908.webp" alt="Oven reconstruction" decoding="async"><canvas aria-label="Interactive articulated Gaussian reconstruction"></canvas><span role="status"></span></div>
+        </div>
+        <div class="controls">
+          <button type="button" class="play" aria-pressed="false" disabled>Play motion</button>
+          <button type="button" class="reset" disabled>Reset view</button>
+        </div>
+      </div>
+      <p class="tips"><span><b>Orbit</b> — left drag or one finger</span><span><b>Pan</b> — right drag, Shift + drag or two fingers</span><span><b>Zoom</b> — scroll or pinch</span></p>
+    </section>
+    <div class="band wrap" id="results">
+      <h2>Baseline comparison</h2>
+      <section class="benchmark" id="benchmark" aria-labelledby="benchmark-title">
+        <div class="benchmark-heading"><h3 id="benchmark-title">ArtGS-Multi and DTA-Multi</h3></div>
+
+        <div class="chart-group"><h4>Articulation</h4><div class="chart-grid">
+          <figure class="error-chart"><figcaption>Axis angle<span class="chart-unit">Degrees</span></figcaption><dl>
+            <div class="chart-row"><dt>ArtGS</dt><dd><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:0.6859%"></span></span>0.05</dd></div>
+            <div class="chart-row"><dt>ReArtGS++</dt><dd><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:78.4636%"></span></span>5.72</dd></div>
+            <div class="chart-row"><dt>GEAR</dt><dd><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:100.0000%"></span></span>7.29</dd></div>
+            <div class="chart-row ours"><dt>GeArt (ours)</dt><dd><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:0.4115%"></span></span>0.03</dd></div>
+          </dl></figure>
+          <figure class="error-chart"><figcaption>Axis position<span class="chart-unit">Normalized axis distance ×10</span></figcaption><dl>
+            <div class="chart-row"><dt>ArtGS</dt><dd><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:0.0000%"></span></span>0.00</dd></div>
+            <div class="chart-row"><dt>ReArtGS++</dt><dd><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:100.0000%"></span></span>0.62</dd></div>
+            <div class="chart-row"><dt>GEAR</dt><dd><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:54.8387%"></span></span>0.34</dd></div>
+            <div class="chart-row ours"><dt>GeArt (ours)</dt><dd><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:0.0000%"></span></span>0.00</dd></div>
+          </dl></figure>
+          <figure class="error-chart"><figcaption>Part motion<span class="chart-unit">Degrees (rotation) / meters (translation)</span></figcaption><dl>
+            <div class="chart-row"><dt>ArtGS</dt><dd><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:0.7366%"></span></span>0.08</dd></div>
+            <div class="chart-row"><dt>ReArtGS++</dt><dd><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:100.0000%"></span></span>10.86</dd></div>
+            <div class="chart-row"><dt>GEAR</dt><dd><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:66.4825%"></span></span>7.22</dd></div>
+            <div class="chart-row ours"><dt>GeArt (ours)</dt><dd><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:0.5525%"></span></span>0.06</dd></div>
+          </dl></figure>
+        </div></div>
+        <div class="chart-group"><h4>Geometry</h4><div class="chart-grid">
+          <figure class="error-chart"><figcaption>Static parts<span class="chart-unit">Chamfer distance ×1000 · CD-s</span></figcaption><dl>
+            <div class="chart-row"><dt>ArtGS</dt><dd><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:20.1923%"></span></span>0.84</dd></div>
+            <div class="chart-row"><dt>ReArtGS++</dt><dd><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:100.0000%"></span></span>4.16</dd></div>
+            <div class="chart-row"><dt>GEAR</dt><dd><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:22.3558%"></span></span>0.93</dd></div>
+            <div class="chart-row ours"><dt>GeArt (ours)</dt><dd><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:19.9519%"></span></span>0.83</dd></div>
+          </dl></figure>
+          <figure class="error-chart"><figcaption>Moving parts<span class="chart-unit">Chamfer distance ×1000 · CD-m</span></figcaption><dl>
+            <div class="chart-row"><dt>ArtGS</dt><dd><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:4.7478%"></span></span>0.96</dd></div>
+            <div class="chart-row"><dt>ReArtGS++</dt><dd><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:80.7122%"></span></span>16.32</dd></div>
+            <div class="chart-row"><dt>GEAR</dt><dd><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:100.0000%"></span></span>20.22</dd></div>
+            <div class="chart-row ours"><dt>GeArt (ours)</dt><dd><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:3.3136%"></span></span>0.67</dd></div>
+          </dl></figure>
+          <figure class="error-chart"><figcaption>Whole object<span class="chart-unit">Chamfer distance ×1000 · CD-w</span></figcaption><dl>
+            <div class="chart-row"><dt>ArtGS</dt><dd><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:22.3039%"></span></span>0.91</dd></div>
+            <div class="chart-row"><dt>ReArtGS++</dt><dd><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:100.0000%"></span></span>4.08</dd></div>
+            <div class="chart-row"><dt>GEAR</dt><dd><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:67.6471%"></span></span>2.76</dd></div>
+            <div class="chart-row ours"><dt>GeArt (ours)</dt><dd><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:21.8137%"></span></span>0.89</dd></div>
+          </dl></figure>
+        </div></div>
+
+      </section>
+    </div>
+    <section class="band wrap citation" id="citation" aria-labelledby="citation-title">
+      <h2 id="citation-title">Citation</h2>
+      <figure><figcaption>BibTeX</figcaption>
+        <pre><code>@article{sun2026geart,
+  title   = {GeArt: Global Explanation-Based Articulated Object Reconstruction},
+  author  = {Sun, Haiyan and Wang, Dan and Cui, Xinrui},
+  journal = {arXiv preprint},
+  year    = {2026}
+}</code></pre>
+      </figure>
+    </section>
+  </main>
+</body>
+</html>
